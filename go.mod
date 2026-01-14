@@ -1,4 +1,4 @@
-module github.com/lbodlev888/spake
+module github.com/lbodlev888/go-spake
 
 go 1.25.5
 
