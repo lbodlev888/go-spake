@@ -20,7 +20,7 @@ func deriveBytes(b []byte) *[32]byte {
 func pointFromBase64(s string) (ristretto.Point, error) {
 	var P ristretto.Point
 
-	raw, err := base64.RawStdEncoding.DecodeString(s)
+	raw, err := base64.StdEncoding.DecodeString(s)
 	if err != nil {
 		return P, err
 	}
@@ -38,7 +38,11 @@ func pointFromBase64(s string) (ristretto.Point, error) {
 // boolToByte converts a boolean value into a single byte (0 or 1)
 // for compact protocol serialization.
 func boolToByte(b bool) byte {
-	if b { return 1 } else { return 0 }
+	if b {
+		return 1
+	} else {
+		return 0
+	}
 }
 
 // byteToBool converts a single byte into a boolean value,
@@ -52,5 +56,5 @@ func byteToBool(b byte) bool {
 func GetRandomPoint() string {
 	var p ristretto.Point
 	p.Rand()
-	return base64.RawStdEncoding.EncodeToString(p.Bytes())
+	return base64.StdEncoding.EncodeToString(p.Bytes())
 }
