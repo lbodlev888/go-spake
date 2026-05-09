@@ -20,7 +20,7 @@ func deriveBytes(b []byte) *[32]byte {
 func pointFromBase64(s string) (ristretto.Point, error) {
 	var P ristretto.Point
 
-	raw, err := base64.StdEncoding.DecodeString(s)
+	raw, err := base64.RawStdEncoding.DecodeString(s)
 	if err != nil {
 		return P, err
 	}
